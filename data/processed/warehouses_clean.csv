@@ -1,0 +1,6 @@
+warehouse_code,warehouse_name,site_code,etl_loaded_at
+WH-001,ASASA Site Store,SITE-001,2026-12-10 16:41:36.023200
+WH-002,ETIM Platform Store,SITE-002,2026-12-10 16:41:36.023200
+WH-003,Maintenance Base Store,SITE-003,2026-12-10 16:41:36.023200
+WH-004,Uyo Road Store,SITE-004,2026-12-10 16:41:36.023200
+WH-005,Central Workshop Store,SITE-005,2026-12-10 16:41:36.023200
