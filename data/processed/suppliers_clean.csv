@@ -1,6 +1,0 @@
-supplier_code,supplier_name,country,payment_terms,reliability_score,etl_loaded_at
-SUP-001,NigerDelta Steel Supply Ltd,Nigeria,Net 30,82.5,2026-12-10 16:41:36.018759
-SUP-002,Gulf Pipeline Materials Ltd,Nigeria,Net 45,68.2,2026-12-10 16:41:36.018759
-SUP-003,Lagos Industrial Valves Ltd,Nigeria,Net 30,91.4,2026-12-10 16:41:36.018759
-SUP-004,Port Harcourt Fasteners Ltd,Nigeria,Net 15,74.8,2026-12-10 16:41:36.018759
-SUP-005,Akwa Ibom Construction Supplies,Nigeria,Net 30,79.6,2026-12-10 16:41:36.018759

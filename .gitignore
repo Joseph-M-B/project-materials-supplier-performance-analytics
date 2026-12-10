@@ -10,9 +10,17 @@ venv/
 data/raw/*
 !data/raw/.gitkeep
 
+# Cleaned ETL output
+data/processed/*
+!data/processed/.gitkeep
+
+# Rejected validation rows
+data/rejected/*
+!data/rejected/.gitkeep
+
 # Power BI local files
 *.pbix
 
 # Operating system files
 .DS_Store
-Thumbs.dbp
+Thumbs.db
