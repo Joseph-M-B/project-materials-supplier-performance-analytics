@@ -65,7 +65,58 @@ def validate_all(raw):
     rejected["purchase_order_items"] = items[invalid_item_mask].copy()
     clean["purchase_order_items"] = items[~invalid_item_mask].copy()
 
-    # Save rejected rows
+    orphan_mask = ~clean["purchase_order_items"]["po_number"].isin(
+        clean["purchase_orders"]["po_number"]
+    )
+    orphan_items = clean["purchase_order_items"][orphan_mask].copy()
+    checks.append(("Items with rejected parent PO", int(orphan_mask.sum())))
+
+    rejected["purchase_order_items_orphan"] = orphan_items
+    clean["purchase_order_items"] = clean["purchase_order_items"][~orphan_mask].copy()
+
+    # Goods receipt checks
+    receipts = clean["goods_receipts"]
+    orphan_receipt_mask = ~receipts["po_item_code"].isin(
+        clean["purchase_order_items"]["po_item_code"]
+    )
+    checks.append(("Receipts with removed PO item", int(orphan_receipt_mask.sum())))
+
+    rejected["goods_receipts"] = receipts[orphan_receipt_mask].copy()
+    clean["goods_receipts"] = receipts[~orphan_receipt_mask].copy()
+
+    # Stock movement checks
+    stock = clean["stock_movements"]
+
+    rejected_po_numbers = set(rejected["purchase_orders"]["po_number"])
+    if "po_number" in rejected["goods_receipts"].columns:
+        rejected_po_numbers.update(rejected["goods_receipts"]["po_number"])
+
+    receipt_movement_mask = (
+        stock["movement_type"].eq("RECEIPT")
+        & stock["reference_document"].isin(rejected_po_numbers)
+    )
+    unknown_movement_material_mask = ~stock["material_code"].isin(
+        clean["materials"]["material_code"]
+    )
+    invalid_movement_mask = receipt_movement_mask | unknown_movement_material_mask
+
+    checks.extend(
+        [
+            (
+                "Receipt movements tied to rejected POs",
+                int(receipt_movement_mask.sum()),
+            ),
+            (
+                "Movements with unknown material code",
+                int(unknown_movement_material_mask.sum()),
+            ),
+            ("Stock movements rejected", int(invalid_movement_mask.sum())),
+        ]
+    )
+
+    rejected["stock_movements"] = stock[invalid_movement_mask].copy()
+    clean["stock_movements"] = stock[~invalid_movement_mask].copy()
+
     REJECTED_DIR.mkdir(parents=True, exist_ok=True)
     for table, df in rejected.items():
         if not df.empty:
