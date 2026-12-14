@@ -358,3 +358,6 @@ SELECT
     (SELECT COUNT(*) FROM purchase_order_items) AS purchase_order_items,
     (SELECT COUNT(*) FROM goods_receipts) AS goods_receipts,
     (SELECT COUNT(*) FROM stock_movements) AS stock_movements;
+
+
+
